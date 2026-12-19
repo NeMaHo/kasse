@@ -1,0 +1,125 @@
+/* Mannschaftskasse SV Eintracht Dorstfeld, statische Seite. Farben aus dem Power-BI-Theme. */
+:root {
+  --primaer: #008854;
+  --dunkel: #00573A;
+  --hell: #9FCDB4;
+  --sehr-hell: #E6F2EC;
+  --rot: #C50E1F;
+  --text: #3C3C3B;
+  --text2: #545454;
+  --text3: #8A908C;
+  --seite: #F3F5F4;
+  --kachel: #FFFFFF;
+  --rahmen: #D9DCDA;
+  --zeile: 50px;
+  --abstand: 12px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--seite); color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; }
+a { color: var(--dunkel); }
+[hidden] { display: none !important; }
+
+/* Passwortabfrage */
+.sperre { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.sperre-karte { background: var(--kachel); border: 1px solid var(--rahmen); border-radius: 12px; padding: 32px;
+  width: 100%; max-width: 360px; box-shadow: 0 2px 8px rgba(60,60,59,.12); text-align: center; }
+.sperre-logo { height: 72px; }
+.sperre-karte h1 { font-size: 22px; margin: 12px 0 4px; color: var(--dunkel); }
+.sperre-karte p { color: var(--text2); margin: 0 0 16px; }
+.sperre-karte input[type=password] { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--rahmen);
+  border-radius: 8px; margin-bottom: 12px; }
+.sperre-merken { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--text2);
+  font-size: 13px; margin-bottom: 16px; }
+.sperre-karte button { width: 100%; padding: 10px; font-size: 16px; border: 0; border-radius: 8px;
+  background: var(--primaer); color: #fff; cursor: pointer; font-weight: 600; }
+.sperre-karte button:disabled { opacity: .6; }
+.sperre-fehler { color: var(--rot) !important; margin: 12px 0 0 !important; }
+
+/* Kopfleiste */
+.kopf { position: sticky; top: 0; z-index: 10; background: var(--kachel); border-bottom: 1px solid var(--rahmen);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; }
+.navigation { display: flex; flex-wrap: wrap; gap: 4px; }
+.navigation a { text-decoration: none; color: var(--dunkel); padding: 6px 10px; border-radius: 6px; font-weight: 600;
+  white-space: nowrap; }
+.navigation a:hover { background: var(--sehr-hell); }
+.navigation a.aktiv { background: var(--primaer); color: #fff; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.filter label { display: flex; gap: 6px; align-items: center; color: var(--text2); font-size: 13px; }
+.filter select { font: inherit; padding: 4px 8px; border: 1px solid var(--rahmen); border-radius: 6px; background: #fff;
+  color: var(--text); max-width: 240px; }
+.kopf-rechts { margin-left: auto; display: flex; gap: 12px; align-items: center; color: var(--text3); font-size: 12px; }
+.abmelden { font: inherit; font-size: 12px; background: none; border: 1px solid var(--rahmen); border-radius: 6px;
+  padding: 3px 8px; color: var(--text2); cursor: pointer; }
+
+/* Raster wie in Redash: 6 Spalten, Zeilenhoehe 50 px */
+.raster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--zeile);
+  gap: var(--abstand); padding: 16px; max-width: 1600px; margin: 0 auto; }
+.widget { background: var(--kachel); border: 1px solid var(--rahmen); border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(60,60,59,.08); display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  overflow: hidden; }
+.widget-kopf { padding: 10px 14px 0; }
+.widget-titel { font-weight: 600; font-size: 14px; color: var(--text); margin: 0; }
+.widget-beschreibung { font-size: 12px; color: var(--text3); margin: 2px 0 0; }
+.widget-inhalt { flex: 1; min-height: 0; padding: 6px 10px 10px; position: relative; }
+.diagramm { position: absolute; inset: 4px 6px 6px; }
+.leer { color: var(--text3); display: flex; align-items: center; justify-content: center; height: 100%; }
+
+/* Text-Widget (Kopfbereich) */
+.text { padding: 12px 18px; overflow: auto; }
+.text img { height: 56px; float: left; margin: 0 16px 4px 0; }
+.text::after { content: ""; display: block; clear: both; }
+.text h2 { font-size: 20px; color: var(--dunkel); margin: 6px 0 6px; }
+.text p { margin: 0 0 6px; color: var(--text2); }
+
+/* Kennzahl */
+.zaehler { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;
+  text-align: center; }
+.zaehler-wert { font-weight: 600; color: var(--dunkel); line-height: 1.1; white-space: nowrap; }
+.zaehler-wert.besser { color: var(--primaer); }
+.zaehler-wert.schlechter { color: var(--rot); }
+.zaehler-ziel { color: var(--text3); font-size: 14px; margin-top: 4px; }
+.zaehler-label { color: var(--text2); font-size: 12px; margin-top: 4px; }
+
+/* Tabelle */
+.tabelle-huelle { height: 100%; display: flex; flex-direction: column; }
+.tabelle-scroll { flex: 1; overflow: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--dunkel); color: #fff; font-weight: 600; text-align: left;
+  padding: 6px 8px; cursor: pointer; user-select: none; white-space: nowrap; }
+th.rechts, td.rechts { text-align: right; }
+td { padding: 5px 8px; border-bottom: 1px solid #EEF0EF; }
+tbody tr:nth-child(even) td { background: #F7FAF8; }
+td.negativ { color: var(--rot); }
+td a.sprung, .trichter a.sprung { color: var(--dunkel); text-decoration: none; border-bottom: 1px dotted var(--hell); }
+.seiten { display: flex; justify-content: flex-end; gap: 8px; align-items: center; padding-top: 6px; color: var(--text3);
+  font-size: 12px; }
+.seiten button { font: inherit; border: 1px solid var(--rahmen); background: #fff; border-radius: 6px; padding: 2px 8px;
+  cursor: pointer; }
+
+/* Details */
+.details { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; align-content: start; overflow: auto;
+  height: 100%; }
+.details dt { color: var(--text3); }
+.details dd { margin: 0; color: var(--text); font-weight: 600; }
+
+/* Trichter als Balkenliste */
+.trichter { overflow: auto; height: 100%; }
+.trichter-zeile { display: grid; grid-template-columns: minmax(80px, 34%) 1fr 64px 56px; gap: 8px; align-items: center;
+  padding: 3px 0; font-size: 13px; }
+.trichter-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trichter-balken { height: 14px; background: var(--primaer); border-radius: 3px; min-width: 2px; }
+.trichter-wert, .trichter-anteil { text-align: right; color: var(--text2); }
+
+.hinweis { text-align: center; color: var(--text3); font-size: 12px; padding: 0 16px 24px; }
+
+/* Schmale Bildschirme: zwei Spalten, Kacheln fliessen untereinander */
+@media (max-width: 900px) {
+  .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 10px; }
+  .widget { grid-column: span 2 !important; grid-row: span var(--hoehe) !important; }
+  .widget.klein { grid-column: span 1 !important; grid-row: span 3 !important; }
+  .kopf { position: static; }
+  .kopf-rechts { margin-left: 0; }
+  .text img { height: 44px; }
+  .text h2 { font-size: 17px; }
+}

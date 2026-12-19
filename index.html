@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mannschaftskasse SV Eintracht Dorstfeld</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sperre" class="sperre" hidden>
+  <form id="sperre-form" class="sperre-karte" autocomplete="on">
+    <img src="logo.svg" alt="" class="sperre-logo">
+    <h1>Mannschaftskasse</h1>
+    <p>Bitte das Passwort der Mannschaft eingeben.</p>
+    <input type="text" name="username" value="Mannschaftskasse" autocomplete="username" hidden>
+    <input id="sperre-passwort" type="password" autocomplete="current-password" placeholder="Passwort" required>
+    <label class="sperre-merken"><input id="sperre-merken" type="checkbox" checked> Auf diesem Gerät angemeldet bleiben</label>
+    <button type="submit">Öffnen</button>
+    <p id="sperre-fehler" class="sperre-fehler" hidden>Das Passwort stimmt nicht.</p>
+  </form>
+</div>
+
+<header id="kopf" class="kopf" hidden>
+  <nav id="navigation" class="navigation" aria-label="Dashboards"></nav>
+  <div id="filter" class="filter"></div>
+  <div class="kopf-rechts">
+    <span id="stand" class="stand"></span>
+    <button id="abmelden" class="abmelden" type="button" hidden>Abmelden</button>
+  </div>
+</header>
+
+<main id="raster" class="raster" hidden></main>
+<p id="hinweis" class="hinweis" hidden></p>
+
+<script src="echarts.min.js"></script>
+<script src="daten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
